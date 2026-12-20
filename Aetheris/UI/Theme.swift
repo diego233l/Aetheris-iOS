@@ -195,13 +195,14 @@ struct ProductCard: View {
     var body: some View {
         Button { router.push(.product(product.handle)) } label: {
             VStack(alignment: .leading, spacing: 0) {
-                ZStack(alignment: .topLeading) {
-                    RemoteImage(url: product.image, width: 500)
-                        .aspectRatio(1, contentMode: .fit)
-                        .overlay(product.available ? nil : Color.cream.opacity(0.45))
-                    if !product.available { Badge(text: "Agotado", color: .sold).padding(10) }
-                    else if product.onSale { Badge(text: "Oferta", color: .saleRed).padding(10) }
-                }
+                Color.sand
+                    .aspectRatio(1, contentMode: .fit)
+                    .overlay(RemoteImage(url: product.image, width: 500))
+                    .overlay(product.available ? nil : Color.cream.opacity(0.45))
+                    .overlay(alignment: .topLeading) {
+                        if !product.available { Badge(text: "Agotado", color: .sold).padding(10) }
+                        else if product.onSale { Badge(text: "Oferta", color: .saleRed).padding(10) }
+                    }
                 .clipShape(RoundedRectangle(cornerRadius: cardRadius, style: .continuous))
                 .overlay(alignment: .topTrailing) { FavButton(handle: product.handle).padding(8) }
                 Text(product.title).font(F.regular(14.5)).foregroundStyle(Color.ink).lineLimit(2).multilineTextAlignment(.leading)
@@ -219,14 +220,15 @@ struct CollectionCard: View {
     let action: () -> Void
     var body: some View {
         Button(action: action) {
-            ZStack(alignment: .bottomLeading) {
-                Color.creamDark
-                RemoteImage(url: image, width: 500)
-                LinearGradient(stops: [.init(color: .clear, location: 0.55), .init(color: Color(hex: 0x2F1C11).opacity(0.67), location: 1)], startPoint: .top, endPoint: .bottom)
-                Text(title).font(F.title).foregroundStyle(Color.cream).lineLimit(2).padding(12)
-            }
-            .aspectRatio(0.82, contentMode: .fit)
-            .clipShape(RoundedRectangle(cornerRadius: cardRadius, style: .continuous))
+            // el marco fija el tamaño; la imagen solo lo rellena (no puede desbordarlo)
+            Color.creamDark
+                .aspectRatio(0.82, contentMode: .fit)
+                .overlay(RemoteImage(url: image, width: 500))
+                .overlay(LinearGradient(stops: [.init(color: .clear, location: 0.55), .init(color: Color(hex: 0x2F1C11).opacity(0.67), location: 1)], startPoint: .top, endPoint: .bottom))
+                .overlay(alignment: .bottomLeading) {
+                    Text(title).font(F.title).foregroundStyle(Color.cream).lineLimit(2).multilineTextAlignment(.leading).padding(12)
+                }
+                .clipShape(RoundedRectangle(cornerRadius: cardRadius, style: .continuous))
         }.buttonStyle(PressStyle())
     }
 }
