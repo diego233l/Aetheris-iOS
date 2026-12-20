@@ -107,13 +107,13 @@ enum Links {
     }
 
     /// Enlace de carrito de Shopify → checkout normal de la tienda (Shop Pay sigue disponible dentro).
-    static func checkoutURL(_ lines: [CartLine], discount: String?) -> URL? {
+    static func checkoutURL(_ lines: [CartLine], discount: String?, prefill: [URLQueryItem] = []) -> URL? {
         guard !lines.isEmpty else { return nil }
         let items = lines.map { "\($0.variantId):\(min(99, max(1, $0.qty)))" }.joined(separator: ",")
         var c = URLComponents(string: "\(BASE)/cart/\(items)")!
         var q = [URLQueryItem(name: "skip_shop_pay", value: "true")]
         if let d = discount?.trimmingCharacters(in: .whitespaces), !d.isEmpty { q.append(URLQueryItem(name: "discount", value: d)) }
-        c.queryItems = q
+        c.queryItems = q + prefill
         // URLComponents no codifica "+" ni "&" dentro de valores: se hace a mano
         c.percentEncodedQuery = c.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
         return c.url

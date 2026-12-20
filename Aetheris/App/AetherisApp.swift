@@ -6,6 +6,11 @@ enum Route: Hashable {
     case collection(String, String)
     case web(URL, String)
     case search
+    case orders
+    case order(String)
+    case addresses
+    case address(String)
+    case personal
 }
 
 enum Tab: Hashable { case home, explore, favorites, cart, profile }
@@ -79,6 +84,7 @@ struct AetherisApp: App {
             RootView()
                 .environmentObject(store)
                 .environmentObject(router)
+                .environmentObject(AccountStore.shared)
                 .preferredColorScheme(.light)
                 .task { await store.refresh() }
         }
@@ -163,6 +169,11 @@ struct RootView: View {
                     case .collection(let h, let title): CollectionView(handle: h, titleArg: title)
                     case .web(let u, let title): WebScreen(url: u, title: title)
                     case .search: SearchView()
+                    case .orders: OrdersView()
+                    case .order(let id): OrderView(id: id)
+                    case .addresses: AddressesView()
+                    case .address(let id): AddressEditView(id: id)
+                    case .personal: PersonalView()
                     }
                 }
         }

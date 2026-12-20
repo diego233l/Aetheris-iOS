@@ -54,7 +54,7 @@ struct CartView: View {
                         HStack { Text("Subtotal").font(F.title); Spacer(); Text(euros(total)).font(F.section) }.foregroundStyle(Color.ink)
                         Text("Envío e impuestos se calculan al pagar.").font(F.small).foregroundStyle(Color.ink.opacity(0.6))
                         PillButton(text: "Finalizar compra", icon: "lock.fill", enabled: unavailable.isEmpty) {
-                            if let u = Links.checkoutURL(store.cart, discount: code) { router.push(.web(u, "Pago seguro")) }
+                            if let u = Links.checkoutURL(store.cart, discount: code, prefill: AccountStore.shared.customer?.checkoutPrefill ?? []) { router.push(.web(u, "Pago seguro")) }
                         }.padding(.top, 14)
                         Text("Pago seguro con el checkout oficial de la tienda").font(F.italic(12)).foregroundStyle(Color.ink.opacity(0.55))
                             .frame(maxWidth: .infinity).padding(.top, 8)
@@ -134,8 +134,7 @@ struct ProfileView: View {
                     }
                 }.padding(.top, 16).padding(.bottom, 20)
 
-                Text("Compra sin registrarte: el seguimiento de cada pedido te llega por correo electrónico.")
-                    .font(F.small).foregroundStyle(Color.ink.opacity(0.6)).padding(.horizontal, 4)
+                AccountSection()
 
                 title("Avisos")
                 group {
@@ -179,7 +178,7 @@ struct ProfileView: View {
                     divider
                     row("safari", "Abrir la web en Safari") { if let u = URL(string: BASE) { openURL(u) } }
                 }
-                Text("Aetheris+ para iPhone · versión 1.0").font(F.small).foregroundStyle(Color.ink.opacity(0.5)).frame(maxWidth: .infinity).padding(.top, 26)
+                Text("Aetheris+ para iPhone · versión 1.1").font(F.small).foregroundStyle(Color.ink.opacity(0.5)).frame(maxWidth: .infinity).padding(.top, 26)
             }
             .padding(.horizontal, 20).padding(.bottom, 40)
         }
