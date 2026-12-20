@@ -22,7 +22,14 @@ def shot(name, wait=1.5):
     print("captura", f, flush=True)
 
 
-W, H = map(int, re.findall(r"(\d+)x(\d+)", adb("wm size"))[-1])
+W, H = 1080, 2400
+for _ in range(40):
+    m = re.findall(r"(\d+)x(\d+)", adb("wm size"))
+    if m:
+        W, H = map(int, m[-1]); break
+    time.sleep(3)
+print("pantalla", W, H, flush=True)
+time.sleep(15)
 
 
 def nodes():
