@@ -1,0 +1,388 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project Aetheris.xcodeproj -scheme Aetheris -configuration Release -sdk iphoneos -destination generic/platform=iOS -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= build
+
+Build settings from command line:
+    CODE_SIGN_IDENTITY = 
+    CODE_SIGNING_ALLOWED = NO
+    CODE_SIGNING_REQUIRED = NO
+    SDKROOT = iphoneos26.5
+
+2026-12-20 20:59:57.568 xcodebuild[1358:7065] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+note: Using codesigning identity override: 
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'Aetheris' in project 'Aetheris' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/Resources/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: df5fdcc39037ae04d3a894b423c638ff
+Build description path: /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/XCBuildData/df5fdcc39037ae04d3a894b423c638ff.xcbuilddata
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -o /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products
+
+CreateBuildDirectory /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex
+
+WriteAuxiliaryFile /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris-8f0efb98f9b1d65337464188f4956eda-VFS-iphoneos/all-product-headers.yaml
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris.xcodeproj
+    write-file /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris-8f0efb98f9b1d65337464188f4956eda-VFS-iphoneos/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos
+
+CreateBuildDirectory /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
+
+WriteAuxiliaryFile /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris_const_extract_protocols.json (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    write-file /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris.SwiftFileList (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    write-file /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris.SwiftConstValuesFileList (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    write-file /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris.LinkFileList (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    write-file /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris-OutputFileMap.json (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    write-file /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris.hmap (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    write-file /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris.DependencyStaticMetadataFileList (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    write-file /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris.DependencyMetadataFileList (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    write-file /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris-project-headers.hmap (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    write-file /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris-own-target-headers.hmap (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    write-file /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris-generated-files.hmap (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    write-file /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris-all-target-headers.hmap (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    write-file /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris-all-non-framework-target-headers.hmap (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    write-file /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris-all-non-framework-target-headers.hmap
+
+MkDir /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    /bin/mkdir -p /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app
+
+MkDir /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/assetcatalog_output/thinned (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    /bin/mkdir -p /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/assetcatalog_output/thinned
+
+MkDir /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/assetcatalog_output/unthinned (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    /bin/mkdir -p /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/assetcatalog_output/unthinned
+
+GenerateAssetSymbols /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/Resources/Assets.xcassets (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/Resources/Assets.xcassets --compile /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/assetcatalog_generated_info.plist --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region es --target-device iphone --minimum-deployment-target 16.0 --platform iphoneos --bundle-identifier es.byaetheris.moderna --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CpResource /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app/baskervville_regular.ttf /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/Resources/Fonts/baskervville_regular.ttf (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/Resources/Fonts/baskervville_regular.ttf /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app
+
+CpResource /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app/baskervville_bold_italic.ttf /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/Resources/Fonts/baskervville_bold_italic.ttf (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/Resources/Fonts/baskervville_bold_italic.ttf /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app
+
+CpResource /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app/baskervville_bold.ttf /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/Resources/Fonts/baskervville_bold.ttf (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/Resources/Fonts/baskervville_bold.ttf /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app
+
+CpResource /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app/PrivacyInfo.xcprivacy /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/PrivacyInfo.xcprivacy (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/PrivacyInfo.xcprivacy /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app
+
+CompileAssetCatalogVariant thinned /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/Resources/Assets.xcassets (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/Resources/Assets.xcassets --compile /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region es --target-device iphone --minimum-deployment-target 16.0 --platform iphoneos
+/* com.apple.actool.compilation-results */
+/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver Aetheris normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Aetheris -O -whole-module-optimization @/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios16.0 -g -module-cache-path /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos -F /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris-generated-files.hmap -Xcc -I/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris-own-target-headers.hmap -Xcc -I/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris-project-headers.hmap -Xcc -I/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris-Swift.h -working-directory /Users/runner/work/Aetheris-iOS/Aetheris-iOS -no-emit-module-separately-wmo
+
+SwiftDriver\ Compilation Aetheris normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Aetheris -O -whole-module-optimization @/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios16.0 -g -module-cache-path /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos -F /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris-generated-files.hmap -Xcc -I/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris-own-target-headers.hmap -Xcc -I/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris-project-headers.hmap -Xcc -I/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris-Swift.h -working-directory /Users/runner/work/Aetheris-iOS/Aetheris-iOS -no-emit-module-separately-wmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/ptrauth-82WOP7GLTJ82BH0PHW3RGK2PJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/_SwiftConcurrencyShims-5PJQ81IE6J7575YNTYWLJDMBL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/DeveloperToolsSupport-A9POCAIQ7ON6FZZ25LTJ4G2HW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/_AvailabilityInternal-1OAU8EXCED11FJ5WDL5XZR21.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/ptrcheck-B0GFJ79I3ZWH9AGC2CJJZQ24H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/_Builtin_stddef-9E3KGAY2T5Q5H003IPPJG1RYU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/SwiftShims-4XKCNLR2TODRDJ59UWJYB50R3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/_DarwinFoundation1-BF4CLGQGO8SAVDX1ALBNYWO10.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/_Builtin_stdarg-EV634ZXIB8FA79RVPQTP3UKFQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/_Builtin_float-2DXB7V5I6TRX3KM69986RN3QN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/_Builtin_limits-E7J59KM56OCIVC80HWIO041EG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/_DarwinFoundation2-BNEOFR4TUGMOVIQN5U63OKPV0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/_Builtin_stdbool-6GHO5J3HNAMSWUWD1C0LA4DAH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/_Builtin_tgmath-2WJSSU3IZRXE7GCFIPMH77IXB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/_Builtin_stdint-32LHNBHVH3BMGSDW0GW8IVVF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/sys_types-EXVZT7BG84SFPK1YEZKX4VEQT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/_DarwinFoundation3-4V2RTUEAY0KY6O8W6OXB8HTYG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/_Builtin_intrinsics-9HFTR9VJJ91GY0WRH5H3LW1Q2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/_Builtin_stdatomic-EBHGHWM4UBQCPTGTA5H5I30JU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/_Builtin_inttypes-U5XGRP8M9NSAYYLBCFIUBWV3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/Darwin-ENUQ0AQZ2190DMO5VYBMF3CJH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/simd-7O6DGAMOO5JXFYYKFJ0K8MA4N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/ObjectiveC-BDRGOUSUCJKK8EJFDVKJC5KZ2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/MachO-D39FNGRPTXPYF81S6DDGPM3ER.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/os_object-AIF4M5W2X31BX70682N8HEWJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/Spatial-B0B4TW6OQJDTWWYS2CV2O85Y9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/os_workgroup-34ZNDB68ETV7GDDYAUCSC0Z8R.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/Dispatch-2ZK0YB3D9GHWFRNS7VRBSZGUJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/dnssd-GNBQ1FLW7742J6YG1PJSWPVU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/CoreFoundation-BWBB45BH62T1ZYFZ13SU4L449.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/XPC-EEIBVPH1WLKCU2XKO1XR4ZXQV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/CFNetwork-8HBJR0BWM7UYH3ZJD60P0UMHP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/Security-DSVPUBCKJBL2C6LTK3HPNE03D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/os-3175KMH6ILFLCOAPK2UN6SMDB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/CoreGraphics-953LNUML0WMA34EPP650E7YFP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/Foundation-BCB0XX2R5QHUMM9EHXILWSFIQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/ImageIO-2R48UVPVFOA4P4E6V7DKNIG32.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/CoreText-7ZEMVBHZWJR5RIUPODG6MZ1QG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/UniformTypeIdentifiers-ERBIDMNK5SWL1PQR9N8KAGQ6H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/IOSurface-43NC49USQXGDFQMR1KF9T56OD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/FileProvider-9IJY9WXKN6LXPBN9OT5RAPC2S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/DataDetection-5O7O3263P5OWXND0YAH7XHPQY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/LocalAuthentication-2A9XULSMDAGSRVSCPGK8SP43C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/Symbols-D4BP0SRM3GPFZPUVIS4GGW14O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/Metal-DKM97GNFX3K0BHK2WYJQX18TV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/Network-DJU8ED5SO9V5D9WXBM9SQ7ZNA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/BackgroundTasks-28DFNED3R09RBO8VGHI2KV04S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/UIUtilities-54DFT5MS2QHKU8ONUMJRBNYSG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/CoreData-CKRWH2AVRRDU7IQR7DVVX6SC5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/Accessibility-D5NALS3T1G4WA7A8J31COLIM8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/OpenGLES-2TDCRRKE3GH8NVZDU838F9VRY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/UserNotifications-4XJYBON9KN0RDNHIU1BV606P0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/OSLog-7A7MSS26D66YA9KE21RPQYPZ1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/CoreTransferable-ELEYGSGVWFETJXE4FHAEKLMPP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/CoreVideo-CC4W848RQIL2PRIKIAZL6AU7M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/QuartzCore-E558AP6K2874XZSG5L71496CB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/CoreImage-AETG356I337H27O5EVIMXYCOF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/SwiftUICore-8N6CJZG8TGSFXZPZ0PDS8TEDC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/UIKit-3KIPSYR86WFHCZ2EF3UT4LK9T.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/SwiftUI-2DT89Q21QJS5Q4H94LNSE6VX7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/AuthenticationServices-9UCYBS04ID2EDA39VYGN66Q7Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/WebKit-BQHN3BA77QGXO9R5K8KZV9O82.pcm
+
+SwiftCompile normal arm64 Compiling\ AccountCore.swift,\ AccountScreens.swift,\ AccountStore.swift,\ AccountViews.swift,\ AetherisApp.swift,\ Api.swift,\ BrowseViews.swift,\ HTML.swift,\ HomeView.swift,\ Links.swift,\ Models.swift,\ Notifier.swift,\ ProductView.swift,\ Store.swift,\ Theme.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/Core/AccountCore.swift /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/UI/AccountScreens.swift /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/App/AccountStore.swift /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/UI/AccountViews.swift /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/App/AetherisApp.swift /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/Core/Api.swift /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/UI/BrowseViews.swift /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/Core/HTML.swift /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/UI/HomeView.swift /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/Core/Links.swift /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/Core/Models.swift /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/App/Notifier.swift /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/UI/ProductView.swift /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/App/Store.swift /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/UI/Theme.swift /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/DerivedSources/GeneratedAssetSymbols.swift /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Distributed.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreText.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation2.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation3.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/DeveloperToolsSupport.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_Builtin_float.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CryptoKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Darwin.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Network.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Symbols.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/ObjectiveC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_Concurrency.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/UIKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Dispatch.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/WebKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/System.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Combine.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/SwiftUICore.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Swift.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/FileProvider.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreData.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/AuthenticationServices.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/os.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/QuartzCore.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreTransferable.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Spatial.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreGraphics.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/XPC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/OSLog.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_WebKit_SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreVideo.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation1.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/DataDetection.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/simd.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Metal.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Observation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/UniformTypeIdentifiers.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreImage.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_StringProcessing.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Accessibility.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/LocalAuthentication.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Foundation.swiftmodule/arm64e-apple-ios.swiftmodule /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/os-3175KMH6ILFLCOAPK2UN6SMDB.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/_DarwinFoundation1-BF4CLGQGO8SAVDX1ALBNYWO10.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/_Builtin_limits-E7J59KM56OCIVC80HWIO041EG.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/UniformTypeIdentifiers-ERBIDMNK5SWL1PQR9N8KAGQ6H.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/AuthenticationServices-9UCYBS04ID2EDA39VYGN66Q7Z.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/Symbols-D4BP0SRM3GPFZPUVIS4GGW14O.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/QuartzCore-E558AP6K2874XZSG5L71496CB.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/Darwin-ENUQ0AQZ2190DMO5VYBMF3CJH.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/Accessibility-D5NALS3T1G4WA7A8J31COLIM8.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/simd-7O6DGAMOO5JXFYYKFJ0K8MA4N.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/CoreTransferable-ELEYGSGVWFETJXE4FHAEKLMPP.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/SwiftUI-2DT89Q21QJS5Q4H94LNSE6VX7.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/ptrcheck-B0GFJ79I3ZWH9AGC2CJJZQ24H.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/_Builtin_inttypes-U5XGRP8M9NSAYYLBCFIUBWV3.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/_Builtin_intrinsics-9HFTR9VJJ91GY0WRH5H3LW1Q2.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/Foundation-BCB0XX2R5QHUMM9EHXILWSFIQ.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/FileProvider-9IJY9WXKN6LXPBN9OT5RAPC2S.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/UIKit-3KIPSYR86WFHCZ2EF3UT4LK9T.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/LocalAuthentication-2A9XULSMDAGSRVSCPGK8SP43C.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/SwiftShims-4XKCNLR2TODRDJ59UWJYB50R3.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/dnssd-GNBQ1FLW7742J6YG1PJSWPVU.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/OSLog-7A7MSS26D66YA9KE21RPQYPZ1.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/Network-DJU8ED5SO9V5D9WXBM9SQ7ZNA.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/MachO-D39FNGRPTXPYF81S6DDGPM3ER.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/Metal-DKM97GNFX3K0BHK2WYJQX18TV.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/CoreImage-AETG356I337H27O5EVIMXYCOF.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/CFNetwork-8HBJR0BWM7UYH3ZJD60P0UMHP.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/SwiftUICore-8N6CJZG8TGSFXZPZ0PDS8TEDC.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/BackgroundTasks-28DFNED3R09RBO8VGHI2KV04S.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/os_object-AIF4M5W2X31BX70682N8HEWJ.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/WebKit-BQHN3BA77QGXO9R5K8KZV9O82.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/CoreVideo-CC4W848RQIL2PRIKIAZL6AU7M.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/OpenGLES-2TDCRRKE3GH8NVZDU838F9VRY.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/CoreData-CKRWH2AVRRDU7IQR7DVVX6SC5.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/_Builtin_stdatomic-EBHGHWM4UBQCPTGTA5H5I30JU.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/ptrauth-82WOP7GLTJ82BH0PHW3RGK2PJ.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/_AvailabilityInternal-1OAU8EXCED11FJ5WDL5XZR21.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/XPC-EEIBVPH1WLKCU2XKO1XR4ZXQV.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/_Builtin_stdarg-EV634ZXIB8FA79RVPQTP3UKFQ.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/UIUtilities-54DFT5MS2QHKU8ONUMJRBNYSG.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/Security-DSVPUBCKJBL2C6LTK3HPNE03D.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/IOSurface-43NC49USQXGDFQMR1KF9T56OD.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/DataDetection-5O7O3263P5OWXND0YAH7XHPQY.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/UserNotifications-4XJYBON9KN0RDNHIU1BV606P0.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/CoreGraphics-953LNUML0WMA34EPP650E7YFP.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/Dispatch-2ZK0YB3D9GHWFRNS7VRBSZGUJ.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/_DarwinFoundation2-BNEOFR4TUGMOVIQN5U63OKPV0.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/_SwiftConcurrencyShims-5PJQ81IE6J7575YNTYWLJDMBL.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/os_workgroup-34ZNDB68ETV7GDDYAUCSC0Z8R.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/_Builtin_stdint-32LHNBHVH3BMGSDW0GW8IVVF.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/DeveloperToolsSupport-A9POCAIQ7ON6FZZ25LTJ4G2HW.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/_Builtin_tgmath-2WJSSU3IZRXE7GCFIPMH77IXB.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/Spatial-B0B4TW6OQJDTWWYS2CV2O85Y9.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/ObjectiveC-BDRGOUSUCJKK8EJFDVKJC5KZ2.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/_Builtin_float-2DXB7V5I6TRX3KM69986RN3QN.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/CoreText-7ZEMVBHZWJR5RIUPODG6MZ1QG.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/_Builtin_stddef-9E3KGAY2T5Q5H003IPPJG1RYU.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/_Builtin_stdbool-6GHO5J3HNAMSWUWD1C0LA4DAH.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/ImageIO-2R48UVPVFOA4P4E6V7DKNIG32.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/_DarwinFoundation3-4V2RTUEAY0KY6O8W6OXB8HTYG.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/sys_types-EXVZT7BG84SFPK1YEZKX4VEQT.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/CoreFoundation-BWBB45BH62T1ZYFZ13SU4L449.pcm /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris-dependencies-1.json (in target 'Aetheris' from project 'Aetheris')
+
+CompileSwift normal arm64 (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling AccountCore.swift, AccountScreens.swift, AccountStore.swift, AccountViews.swift, AetherisApp.swift, Api.swift, BrowseViews.swift, HTML.swift, HomeView.swift, Links.swift, Models.swift, Notifier.swift, ProductView.swift, Store.swift, Theme.swift, GeneratedAssetSymbols.swift (in target 'Aetheris' from project 'Aetheris')
+
+SwiftDriver\ Compilation\ Requirements Aetheris normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Aetheris -O -whole-module-optimization @/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios16.0 -g -module-cache-path /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos -F /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris-generated-files.hmap -Xcc -I/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris-own-target-headers.hmap -Xcc -I/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris-project-headers.hmap -Xcc -I/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris-Swift.h -working-directory /Users/runner/work/Aetheris-iOS/Aetheris-iOS -no-emit-module-separately-wmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/DerivedSources/Aetheris-Swift.h /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris-Swift.h (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris-Swift.h -o /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/DerivedSources/Aetheris-Swift.h
+
+Copy /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.swiftmodule/arm64-apple-ios.swiftmodule /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris.swiftmodule (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris.swiftmodule /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.swiftmodule/arm64-apple-ios.swiftdoc /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris.swiftdoc (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris.swiftdoc /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.swiftmodule/arm64-apple-ios.abi.json /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris.abi.json (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris.abi.json /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris.swiftsourceinfo (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris.swiftsourceinfo /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+Ld /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app/Aetheris normal (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -Os -L/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -L/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos -F/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -F/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos -filelist /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris_lto.o -Xlinker -dependency_info -Xlinker /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris.swiftmodule @/Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris-linker-args.resp -o /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app/Aetheris
+
+LinkAssetCatalog /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/Resources/Assets.xcassets (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    builtin-linkAssetCatalog --thinned /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app --plist-output /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app/AppIcon76x76@2x~ipad.png (in target 'Aetheris' from project 'Aetheris')
+note: Emplaced /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app/Assets.car (in target 'Aetheris' from project 'Aetheris')
+note: Emplaced /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app/AppIcon60x60@2x.png (in target 'Aetheris' from project 'Aetheris')
+
+ProcessInfoPlistFile /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app/Info.plist /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/Info.plist (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    builtin-infoPlistUtility /Users/runner/work/Aetheris-iOS/Aetheris-iOS/Aetheris/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -additionalcontentfile /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/assetcatalog_generated_info.plist -requiredArchitecture arm64 -o /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app/Info.plist
+
+ExtractAppIntentsMetadata (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.efAqJv/Metal.xctoolchain --module-name Aetheris --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 16.0 --bundle-identifier es.byaetheris.moderna --output /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app --target-triple arm64-apple-ios16.0 --binary-file /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app/Aetheris --dependency-file /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris_dependency_info.dat --stringsdata-file /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris.SwiftFileList --metadata-file-list /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Objects-normal/arm64/Aetheris.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-20 21:02:19.563 appintentsmetadataprocessor[4330:16057] Starting appintentsmetadataprocessor export
+2026-12-20 21:02:19.577 appintentsmetadataprocessor[4330:16057] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app/Aetheris --scan-folder /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app/Frameworks --scan-folder /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app/PlugIns --scan-folder /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app/SystemExtensions --scan-folder /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app/Extensions --platform iphoneos --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.efAqJv/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+GenerateDSYMFile /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app.dSYM /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app/Aetheris (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app/Aetheris -o /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app.dSYM
+
+AppIntentsSSUTraining (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app/Info.plist --temp-dir-path /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/ssu --bundle-id es.byaetheris.moderna --product-path /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app --extracted-metadata-path /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app/Metadata.appintents --metadata-file-list /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Intermediates.noindex/Aetheris.build/Release-iphoneos/Aetheris.build/Aetheris.DependencyMetadataFileList --source-file /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app/Info.plist --archive-ssu-assets
+2026-12-20 21:02:19.624 appintentsnltrainingprocessor[4341:16113] Parsing options for appintentsnltrainingprocessor
+2026-12-20 21:02:19.625 appintentsnltrainingprocessor[4341:16113] Starting AppIntents SSU YAML Generation
+2026-12-20 21:02:19.630 appintentsnltrainingprocessor[4341:16113] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    builtin-RegisterExecutionPolicyException /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app
+
+Validate /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    builtin-validationUtility /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app (in target 'Aetheris' from project 'Aetheris')
+    cd /Users/runner/work/Aetheris-iOS/Aetheris-iOS
+    /usr/bin/touch -c /Users/runner/work/Aetheris-iOS/Aetheris-iOS/build/Build/Products/Release-iphoneos/Aetheris.app
+
+** BUILD SUCCEEDED **
+
