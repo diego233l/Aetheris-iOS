@@ -24,6 +24,13 @@ enum Links {
 
     static func isSocial(_ u: URL) -> Bool { socialHosts.contains { hostIs(u.host, $0) } }
 
+    /// Dominios que se muestran dentro de la app: la tienda y la infraestructura de Shopify.
+    static func isTrustedHost(_ u: URL) -> Bool {
+        guard u.scheme?.lowercased() == "https" else { return false }
+        return isStore(u) || hostIs(u.host, "shop.app") || hostIs(u.host, "shopify.com") ||
+            hostIs(u.host, "shopifycs.com") || hostIs(u.host, "shopifycdn.com")
+    }
+
     /// Páginas del pago, donde se protege la pantalla.
     static func isCheckout(_ u: URL?) -> Bool {
         guard let u else { return false }
@@ -83,7 +90,10 @@ enum Links {
             if s == "https", isStore(u), !inCheckout, let h = HTML.firstMatch("^/products/([^/?#]+)", in: u.path) {
                 return .nativeProduct(HTML.urlDecode(h))
             }
-            return .allowInWebView // http queda bloqueado por ATS (solo https)
+            // Dentro de la app solo la tienda y Shopify; durante el pago, también pasarelas y bancos (3D Secure).
+            // Cualquier otra web se abre en el navegador: la app no ofrece navegación libre por internet.
+            if isTrustedHost(u) || (inCheckout && s == "https") { return .allowInWebView }
+            return .openExternally
         }
         if s == "about" && u.absoluteString == "about:blank" { return .allowInWebView }
         if externalSchemes.contains(s) { return .openExternally }

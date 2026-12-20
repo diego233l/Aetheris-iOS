@@ -338,6 +338,8 @@ struct SafeWebView: UIViewRepresentable {
                 if mainFrame { decisionHandler(.cancel); Router.shared.push(.product(h)) }
                 else { decisionHandler(.allow) }
             case .openExternally:
+                // contenido incrustado (iframes: opiniones, mapas, 3D Secure) carga dentro; solo la navegación principal sale
+                if !mainFrame && u.scheme?.lowercased() == "https" && !Links.isAccountPage(u) { decisionHandler(.allow); return }
                 decisionHandler(.cancel)
                 if mainFrame || action.navigationType == .linkActivated { UIApplication.shared.open(u) }
             case .block:
