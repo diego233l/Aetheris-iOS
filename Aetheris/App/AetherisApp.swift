@@ -144,7 +144,10 @@ struct RootView: View {
             else { try? await Task.sleep(nanoseconds: 2_000_000_000); if !store.online { offline = true } }
         }
         .task(id: ready) {
-            if ready && !permAsked { try? await Task.sleep(nanoseconds: 1_500_000_000); permAsked = true; Notifier.requestPermission() }
+            if ready && !permAsked && ProcessInfo.processInfo.environment["AE_SCREEN"] == nil {
+                try? await Task.sleep(nanoseconds: 1_500_000_000); permAsked = true; Notifier.requestPermission()
+            }
+            if ready { ScreenshotMode.apply(store: store, router: router) }
         }
     }
 
@@ -202,6 +205,33 @@ struct LoadingView: View {
                 try? await Task.sleep(nanoseconds: 4_000_000_000)
                 await store.refresh(force: true)
             }
+        }
+    }
+}
+
+/// Solo para las capturas automáticas en el simulador (variable de entorno que únicamente pone `simctl`).
+enum ScreenshotMode {
+    @MainActor static func apply(store: Store, router: Router) {
+        guard let screen = ProcessInfo.processInfo.environment["AE_SCREEN"] else { return }
+        let parts = screen.split(separator: ":", maxSplits: 1).map(String.init)
+        switch parts[0] {
+        case "explore": router.tab = .explore
+        case "favorites":
+            for p in store.products.filter(\.available).dropFirst(5).prefix(4) where !store.favorites.contains(p.handle) { store.toggleFavorite(p.handle) }
+            router.tab = .favorites
+        case "profile": router.tab = .profile
+        case "cart":
+            store.clearCart()
+            for (i, p) in store.products.filter(\.available).prefix(3).enumerated() { if let v = p.variants.first(where: \.available) { store.addToCart(p, v, qty: i + 1) } }
+            router.tab = .cart
+        case "product":
+            let h = parts.count > 1 ? parts[1] : (store.products.first { $0.hasRealVariants && $0.available }?.handle ?? "")
+            router.tab = .home; router.paths[.home] = [.product(h)]
+        case "soldout":
+            if let p = store.products.first(where: { !$0.available }) { router.tab = .home; router.paths[.home] = [.product(p.handle)] }
+        case "collection": router.tab = .home; router.paths[.home] = [.collection(parts.count > 1 ? parts[1] : "quemadores", "Quemadores")]
+        case "search": router.tab = .home; router.paths[.home] = [.search]
+        default: break
         }
     }
 }

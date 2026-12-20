@@ -55,3 +55,43 @@ jobs:
           git config user.name "build-bot"; git config user.email "build-bot@users.noreply.github.com"
           git add -A && git commit -qm "Compilación ${{ github.sha }}"
           git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" builds
+
+  capturas:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar para el simulador
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild -project Aetheris.xcodeproj -scheme Aetheris -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath simbuild CODE_SIGNING_ALLOWED=NO build -quiet
+      - name: Ejecutar y capturar pantallas
+        run: |
+          set -x
+          DEV=$(xcrun simctl list devices available | grep -E "iPhone 16 \(" | head -1 | grep -oE "[0-9A-F-]{36}")
+          xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b
+          xcrun simctl status_bar "$DEV" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4
+          xcrun simctl install "$DEV" simbuild/Build/Products/Debug-iphonesimulator/Aetheris.app
+          mkdir -p shots
+          i=0
+          for s in home explore collection:quemadores product soldout cart favorites profile search; do
+            i=$((i+1))
+            xcrun simctl terminate "$DEV" es.byaetheris.moderna || true
+            SIMCTL_CHILD_AE_SCREEN="$s" xcrun simctl launch "$DEV" es.byaetheris.moderna
+            sleep 18
+            xcrun simctl io "$DEV" screenshot "shots/$(printf %02d $i)_${s%%:*}.png"
+          done
+          # pantalla sin conexión no se puede simular aquí; arranque inicial (catálogo vacío) sí
+          xcrun simctl terminate "$DEV" es.byaetheris.moderna || true
+          xcrun simctl uninstall "$DEV" es.byaetheris.moderna; xcrun simctl install "$DEV" simbuild/Build/Products/Debug-iphonesimulator/Aetheris.app
+          xcrun simctl launch "$DEV" es.byaetheris.moderna; sleep 0.8; xcrun simctl io "$DEV" screenshot "shots/00_arranque.png"
+      - name: Publicar capturas en la rama "capturas"
+        if: always()
+        run: |
+          mkdir -p shots; cd shots
+          git init -q -b capturas
+          git config user.name "build-bot"; git config user.email "build-bot@users.noreply.github.com"
+          git add -A && git commit -qm "Capturas ${{ github.sha }}" --allow-empty
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" capturas
