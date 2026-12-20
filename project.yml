@@ -1,0 +1,50 @@
+name: Aetheris
+options:
+  bundleIdPrefix: es.byaetheris
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: es
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Aetheris:
+    type: application
+    platform: iOS
+    sources:
+      - path: Aetheris
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: es.byaetheris.moderna
+        PRODUCT_NAME: Aetheris
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_PREVIEWS: NO
+        SWIFT_STRICT_CONCURRENCY: minimal
+        DEAD_CODE_STRIPPING: YES
+    info:
+      path: Aetheris/Info.plist
+      properties:
+        CFBundleDisplayName: Aetheris+
+        CFBundleDevelopmentRegion: es
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+          UIImageName: LaunchLogo
+          UIImageRespectsSafeAreaInsets: true
+        UIAppFonts:
+          - baskervville_regular.ttf
+          - baskervville_bold.ttf
+          - baskervville_bold_italic.ttf
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIUserInterfaceStyle: Light
+        UIBackgroundModes:
+          - fetch
+        BGTaskSchedulerPermittedIdentifiers:
+          - es.byaetheris.moderna.refresh
+        ITSAppUsesNonExemptEncryption: false

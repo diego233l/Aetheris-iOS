@@ -1,0 +1,57 @@
+name: Compilar app iPhone
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generar proyecto Xcode
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild -version
+
+      - name: Compilar (sin firma, para firmar con Sideloadly)
+        run: |
+          set -o pipefail
+          xcodebuild -project Aetheris.xcodeproj -scheme Aetheris -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tee build.log | grep -E "error:|warning: .*(deprecated|will never)|BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "BUILD SUCCEEDED" build.log
+
+      - name: Empaquetar IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/Aetheris.app Payload/
+          zip -qry Aetheris.ipa Payload
+          ls -la Aetheris.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Aetheris-ipa
+          path: Aetheris.ipa
+
+      - name: Publicar resultado en la rama "builds"
+        if: always()
+        run: |
+          mkdir -p out
+          cp build.log out/ 2>/dev/null || echo "sin log" > out/build.log
+          grep -E "error:" out/build.log | sort -u > out/errores.txt || true
+          [ -f Aetheris.ipa ] && cp Aetheris.ipa out/ || true
+          echo "${{ job.status }} ${{ github.sha }} $(date -u)" > out/ESTADO
+          cd out
+          git init -q -b builds
+          git config user.name "build-bot"; git config user.email "build-bot@users.noreply.github.com"
+          git add -A && git commit -qm "Compilación ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" builds
