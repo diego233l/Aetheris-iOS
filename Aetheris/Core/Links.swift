@@ -63,10 +63,22 @@ enum Links {
 
     enum Decision: Equatable { case allowInWebView, openExternally, block, nativeProduct(String) }
 
+    /// Páginas de cuenta de cliente (registro / inicio de sesión) de la tienda o de Shopify.
+    /// La app no ofrece cuentas: así no hay creación de cuenta dentro de ella (normas 5.1.1(v) de Apple y de Google Play).
+    static func isAccountPage(_ u: URL) -> Bool {
+        let h = u.host?.lowercased() ?? ""
+        let p = u.path.lowercased()
+        if isStore(u) && (p == "/account" || p.hasPrefix("/account/") || p.hasPrefix("/customer_authentication")) { return true }
+        if hostIs(h, "accounts.shopify.com") || hostIs(h, "shop.app") && p.contains("/account") { return true }
+        if h == "shopify.com" || h.hasSuffix(".shopify.com") { return p.contains("/account") || p.contains("/authentication") }
+        return false
+    }
+
     /// Qué hacer con una navegación dentro de la web interna.
     static func decide(_ u: URL, inCheckout: Bool) -> Decision {
         let s = u.scheme?.lowercased() ?? ""
         if s == "https" || s == "http" {
+            if isAccountPage(u) { return .block }
             if isSocial(u) { return .openExternally }
             if s == "https", isStore(u), !inCheckout, let h = HTML.firstMatch("^/products/([^/?#]+)", in: u.path) {
                 return .nativeProduct(HTML.urlDecode(h))

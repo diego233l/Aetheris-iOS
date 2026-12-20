@@ -134,7 +134,8 @@ struct ProfileView: View {
                     }
                 }.padding(.top, 16).padding(.bottom, 20)
 
-                group { row("person.fill", "Mi cuenta y pedidos", "Inicia sesión, revisa pedidos y direcciones") { web("/account", "Mi cuenta") } }
+                Text("Compra sin registrarte: el seguimiento de cada pedido te llega por correo electrónico.")
+                    .font(F.small).foregroundStyle(Color.ink.opacity(0.6)).padding(.horizontal, 4)
 
                 title("Avisos")
                 group {
@@ -171,6 +172,10 @@ struct ProfileView: View {
                     row("questionmark.circle", "¿Cómo se usan los melts?") { web("/collections/como-se-usan-los-melts", "Cómo se usan") }
                     divider
                     row("envelope", "Contacto") { web("/pages/contact", "Contacto") }
+                    divider
+                    row("hand.raised", "Política de privacidad") { web("/policies/privacy-policy", "Privacidad") }
+                    divider
+                    row("doc.text", "Términos del servicio") { web("/policies/terms-of-service", "Términos") }
                     divider
                     row("safari", "Abrir la web en Safari") { if let u = URL(string: BASE) { openURL(u) } }
                 }

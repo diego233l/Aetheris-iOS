@@ -1,0 +1,58 @@
+name: Subir a App Store Connect
+
+# Se lanza a mano (pestaña Actions > "Subir a App Store Connect" > Run workflow)
+# cuando exista la cuenta del Apple Developer Program. Necesita estos secretos del repositorio:
+#   APPLE_TEAM_ID      → ID de equipo (10 caracteres, en developer.apple.com > Membership)
+#   ASC_KEY_ID         → ID de la clave de API de App Store Connect (Usuarios y acceso > Integraciones)
+#   ASC_ISSUER_ID      → Issuer ID de esas claves
+#   ASC_KEY_P8_BASE64  → contenido del archivo AuthKey_XXXX.p8 en base64
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: "Número de compilación (debe ser mayor que el anterior subido)"
+        required: true
+        default: "2"
+
+jobs:
+  upload:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clave de API
+        env:
+          KEY: ${{ secrets.ASC_KEY_P8_BASE64 }}
+        run: |
+          mkdir -p ~/.appstoreconnect/private_keys
+          echo "$KEY" | base64 --decode > ~/.appstoreconnect/private_keys/AuthKey_${{ secrets.ASC_KEY_ID }}.p8
+      - name: Generar proyecto
+        run: |
+          brew install xcodegen
+          sed -i '' 's/CURRENT_PROJECT_VERSION: ".*"/CURRENT_PROJECT_VERSION: "${{ github.event.inputs.build }}"/' project.yml
+          xcodegen generate
+      - name: Archivar (firma automática con la clave de API)
+        run: |
+          xcodebuild -project Aetheris.xcodeproj -scheme Aetheris -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath build/Aetheris.xcarchive archive \
+            DEVELOPMENT_TEAM=${{ secrets.APPLE_TEAM_ID }} CODE_SIGN_STYLE=Automatic \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath ~/.appstoreconnect/private_keys/AuthKey_${{ secrets.ASC_KEY_ID }}.p8 \
+            -authenticationKeyID ${{ secrets.ASC_KEY_ID }} -authenticationKeyIssuerID ${{ secrets.ASC_ISSUER_ID }}
+      - name: Exportar y subir a App Store Connect
+        run: |
+          cat > ExportOptions.plist <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>${{ secrets.APPLE_TEAM_ID }}</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>uploadSymbols</key><true/>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath build/Aetheris.xcarchive -exportOptionsPlist ExportOptions.plist \
+            -exportPath build/export -allowProvisioningUpdates \
+            -authenticationKeyPath ~/.appstoreconnect/private_keys/AuthKey_${{ secrets.ASC_KEY_ID }}.p8 \
+            -authenticationKeyID ${{ secrets.ASC_KEY_ID }} -authenticationKeyIssuerID ${{ secrets.ASC_ISSUER_ID }}

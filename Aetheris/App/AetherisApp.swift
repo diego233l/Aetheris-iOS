@@ -147,7 +147,9 @@ struct RootView: View {
             if ready && !permAsked && ProcessInfo.processInfo.environment["AE_SCREEN"] == nil {
                 try? await Task.sleep(nanoseconds: 1_500_000_000); permAsked = true; Notifier.requestPermission()
             }
+            #if DEBUG
             if ready { ScreenshotMode.apply(store: store, router: router) }
+            #endif
         }
     }
 
@@ -209,6 +211,7 @@ struct LoadingView: View {
     }
 }
 
+#if DEBUG
 /// Solo para las capturas automáticas en el simulador (variable de entorno que únicamente pone `simctl`).
 enum ScreenshotMode {
     @MainActor static func apply(store: Store, router: Router) {
@@ -235,3 +238,4 @@ enum ScreenshotMode {
         }
     }
 }
+#endif

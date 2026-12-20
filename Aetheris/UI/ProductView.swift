@@ -166,7 +166,13 @@ private struct ProductDetail: View {
         .glassGroup(spacing: 12)
         .padding(.horizontal, 20).padding(.vertical, 12)
         // iOS 26: los controles flotan en cristal sobre el contenido; antes, barra crema clásica
-        .background(hasLiquidGlass ? nil : Color.cream.shadow(color: .black.opacity(0.12), radius: 12).ignoresSafeArea())
+        .background {
+            if hasLiquidGlass {
+                LinearGradient(colors: [Color.cream.opacity(0), Color.cream.opacity(0.92)], startPoint: .top, endPoint: .center).ignoresSafeArea()
+            } else {
+                Color.cream.shadow(color: .black.opacity(0.12), radius: 12).ignoresSafeArea()
+            }
+        }
     }
 }
 

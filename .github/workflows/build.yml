@@ -70,7 +70,7 @@ jobs:
       - name: Ejecutar y capturar pantallas
         run: |
           set -x
-          DEV=$(xcrun simctl list devices available | grep -E "iPhone [0-9]+ \(" | grep -v "e (" | head -1 | grep -oE "[0-9A-F-]{36}")
+          DEV=$(xcrun simctl list devices available | grep -E "iPhone [0-9]+ Pro Max \(" | tail -1 | grep -oE "[0-9A-F-]{36}")
           xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b
           xcrun simctl status_bar "$DEV" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4
           xcrun simctl install "$DEV" simbuild/Build/Products/Debug-iphonesimulator/Aetheris.app
