@@ -42,7 +42,7 @@ struct CartView: View {
                         }.padding(.top, 16)
                         if showCode {
                             TextField("Escribe tu código", text: $code).font(F.body).textInputAutocapitalization(.characters).autocorrectionDisabled()
-                                .padding(.horizontal, 18).frame(height: 50).background(Capsule().fill(Color.sand))
+                                .padding(.horizontal, 18).frame(height: 50).liquidGlass(Capsule(), interactive: true)
                             if !code.isEmpty { Text("Se aplicará en el pago.").font(F.small).foregroundStyle(Color.ink.opacity(0.6)).padding(.top, 6) }
                         }
                     }
@@ -60,12 +60,23 @@ struct CartView: View {
                             .frame(maxWidth: .infinity).padding(.top, 8)
                     }
                     .padding(.horizontal, 20).padding(.vertical, 18)
-                    .background(UnevenRoundedRectangleCompat().fill(Color.cream).shadow(color: .black.opacity(0.12), radius: 14).ignoresSafeArea(edges: .bottom))
+                    .modifier(SummaryPanel())
                 }
             }
         }
         .background(Color.cream.ignoresSafeArea())
         .toolbar(.hidden, for: .navigationBar)
+    }
+}
+
+/// Panel del subtotal: tarjeta de cristal flotante en iOS 26; panel crema con sombra antes.
+private struct SummaryPanel: ViewModifier {
+    func body(content: Content) -> some View {
+        if hasLiquidGlass {
+            content.liquidGlass(RoundedRectangle(cornerRadius: 32, style: .continuous)).padding(.horizontal, 12).padding(.bottom, 6)
+        } else {
+            content.background(UnevenRoundedRectangleCompat().fill(Color.cream).shadow(color: .black.opacity(0.12), radius: 14).ignoresSafeArea(edges: .bottom))
+        }
     }
 }
 

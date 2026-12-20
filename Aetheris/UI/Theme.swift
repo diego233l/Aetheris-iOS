@@ -122,7 +122,9 @@ struct PillButton: View {
             .foregroundStyle(outlined ? Color.brown : Color.cream)
             .frame(maxWidth: .infinity, minHeight: 54)
             .padding(.horizontal, 20)
-            .background(Capsule().fill(outlined ? Color.clear : (enabled ? Color.brown : Color.sold.opacity(0.5))))
+            .contentShape(Capsule())
+            .liquidGlass(Capsule(), tint: outlined ? nil : (enabled ? Color.brown : Color.sold.opacity(0.5)), interactive: enabled,
+                         fallback: outlined ? .clear : .brown)
             .overlay(Capsule().stroke(outlined ? Color.brown : .clear, lineWidth: 1.5))
         }
         .buttonStyle(PressStyle())
@@ -174,6 +176,7 @@ struct FavButton: View {
     @EnvironmentObject var store: Store
     let handle: String
     var size: CGFloat = 34
+    var plain = false
     var body: some View {
         let on = store.favorites.contains(handle)
         Button { withAnimation(.spring(response: 0.3, dampingFraction: 0.5)) { store.toggleFavorite(handle) } } label: {
@@ -182,7 +185,7 @@ struct FavButton: View {
                 .foregroundStyle(on ? Color.saleRed : Color.ink)
                 .scaleEffect(on ? 1.1 : 1)
                 .frame(width: size, height: size)
-                .background(Circle().fill(Color.cream.opacity(0.9)))
+                .modifier(FavBackground(plain: plain))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(on ? "Quitar de favoritos" : "Añadir a favoritos")
@@ -262,7 +265,7 @@ struct QtyStepper: View {
         }
         .font(.system(size: small ? 13 : 16, weight: .semibold))
         .foregroundStyle(Color.ink)
-        .overlay(Capsule().stroke(Color.tan, lineWidth: 1))
+        .modifier(StepperBackground())
     }
 }
 
@@ -290,7 +293,8 @@ struct SearchField: View {
                 Text("Buscar quemadores, melts, aromas…").font(F.regular(15)).foregroundStyle(Color.ink.opacity(0.55))
                 Spacer()
             }
-            .padding(.horizontal, 18).frame(height: 48).background(Capsule().fill(Color.sand))
+            .padding(.horizontal, 18).frame(height: 48).contentShape(Capsule())
+            .liquidGlass(Capsule(), interactive: true)
         }.buttonStyle(.plain)
     }
 }
@@ -322,4 +326,40 @@ struct FlowLayout: Layout {
 /// Títulos que la web escribe todo en MAYÚSCULAS ("OTOÑO" → "Otoño"); el resto se respeta.
 func nice(_ t: String) -> String {
     t.contains(where: \.isLetter) && t == t.uppercased() ? t.lowercased().prefix(1).uppercased() + t.lowercased().dropFirst() : t
+}
+
+// MARK: - Liquid Glass (iOS 26) con alternativa para versiones anteriores
+
+extension View {
+    /// Cristal líquido de iOS 26 en la forma indicada; en iOS 16–18 conserva el relleno clásico de la app.
+    @ViewBuilder
+    func liquidGlass<S: Shape>(_ shape: S, tint: Color? = nil, interactive: Bool = false, fallback: Color = .sand) -> some View {
+        if #available(iOS 26.0, *) {
+            self.glassEffect(interactive ? Glass.regular.tint(tint).interactive() : Glass.regular.tint(tint), in: shape)
+        } else {
+            self.background(shape.fill(tint ?? fallback))
+        }
+    }
+
+    /// Agrupa varios elementos de cristal para que se fundan y se transformen entre sí (iOS 26).
+    @ViewBuilder
+    func glassGroup(spacing: CGFloat = 12) -> some View {
+        if #available(iOS 26.0, *) { GlassEffectContainer(spacing: spacing) { self } } else { self }
+    }
+}
+
+var hasLiquidGlass: Bool { if #available(iOS 26.0, *) { return true } else { return false } }
+
+private struct FavBackground: ViewModifier {
+    let plain: Bool
+    func body(content: Content) -> some View {
+        if plain { content } else { content.liquidGlass(Circle(), interactive: true, fallback: Color.cream.opacity(0.9)) }
+    }
+}
+
+private struct StepperBackground: ViewModifier {
+    func body(content: Content) -> some View {
+        if hasLiquidGlass { content.liquidGlass(Capsule(), interactive: true) }
+        else { content.overlay(Capsule().stroke(Color.tan, lineWidth: 1)) }
+    }
 }

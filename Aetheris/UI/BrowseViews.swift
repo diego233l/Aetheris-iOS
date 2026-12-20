@@ -191,7 +191,7 @@ struct SearchView: View {
                         .onSubmit { store.saveSearch(q) }
                     if !q.isEmpty { Button { q = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Color.ink.opacity(0.5)) } }
                 }
-                .padding(.horizontal, 16).frame(height: 50).background(Capsule().fill(Color.sand))
+                .padding(.horizontal, 16).frame(height: 50).liquidGlass(Capsule(), interactive: true)
 
                 if q.trimmingCharacters(in: .whitespaces).isEmpty {
                     if !store.recent.isEmpty {

@@ -33,7 +33,7 @@ struct HomeView: View {
             Text(store.announcement ?? "🐾 Fragancias premium · Libre de químicos · 100 % natural")
                 .font(F.bold(13)).foregroundStyle(Color.cream).multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity).padding(.vertical, 8)
-                .background(Capsule().fill(Color.brownDeep))
+                .liquidGlass(Capsule(), tint: Color.brownDeep, fallback: .brownDeep)
                 .padding(.horizontal, 20).padding(.vertical, 4)
         }
     }
@@ -134,7 +134,10 @@ struct HeroView: View {
                     ForEach(0..<slides.count, id: \.self) { i in
                         Capsule().fill(i == page ? Color.brown : Color.tan.opacity(0.45)).frame(width: i == page ? 22 : 7, height: 7)
                     }
-                }.animation(.spring(response: 0.3), value: page)
+                }
+                .padding(.horizontal, hasLiquidGlass ? 10 : 0).padding(.vertical, hasLiquidGlass ? 7 : 0)
+                .liquidGlass(Capsule(), fallback: .clear)
+                .animation(.spring(response: 0.3), value: page)
             }
         }
         .padding(.top, 14)

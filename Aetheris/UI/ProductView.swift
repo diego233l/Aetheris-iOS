@@ -66,7 +66,7 @@ private struct ProductDetail: View {
         .toolbar {
             ToolbarItemGroup(placement: .navigationBarTrailing) {
                 if let u = URL(string: product.url) { ShareLink(item: u, subject: Text(product.title)) { Image(systemName: "square.and.arrow.up") } }
-                FavButton(handle: product.handle, size: 34)
+                FavButton(handle: product.handle, size: 34, plain: hasLiquidGlass)
             }
         }
         .safeAreaInset(edge: .bottom) { bottomBar }
@@ -89,7 +89,7 @@ private struct ProductDetail: View {
                         Capsule().fill(i == page ? Color.brown : Color.tan.opacity(0.5)).frame(width: i == page ? 16 : 6, height: 6)
                     }
                 }
-                .padding(.horizontal, 8).padding(.vertical, 6).background(Capsule().fill(Color.cream.opacity(0.8))).padding(.bottom, 14)
+                .padding(.horizontal, 8).padding(.vertical, 6).liquidGlass(Capsule(), fallback: Color.cream.opacity(0.8)).padding(.bottom, 14)
                 .animation(.spring(response: 0.3), value: page)
             }
         }
@@ -163,8 +163,10 @@ private struct ProductDetail: View {
                 }
             }
         }
+        .glassGroup(spacing: 12)
         .padding(.horizontal, 20).padding(.vertical, 12)
-        .background(Color.cream.shadow(color: .black.opacity(0.12), radius: 12).ignoresSafeArea())
+        // iOS 26: los controles flotan en cristal sobre el contenido; antes, barra crema clásica
+        .background(hasLiquidGlass ? nil : Color.cream.shadow(color: .black.opacity(0.12), radius: 12).ignoresSafeArea())
     }
 }
 

@@ -124,7 +124,7 @@ struct RootView: View {
                         if t.hasPrefix("Añadido") { Button("Ver carrito") { router.toast = nil; router.go(.cart) }.font(F.bold(14)) }
                     }
                     .foregroundStyle(Color.cream).padding(16)
-                    .background(RoundedRectangle(cornerRadius: 16).fill(Color.espresso))
+                    .liquidGlass(RoundedRectangle(cornerRadius: 22, style: .continuous), tint: Color.espresso.opacity(0.85), fallback: .espresso)
                     .padding(.horizontal, 16).padding(.bottom, 96)
                 }
                 .transition(.move(edge: .bottom).combined(with: .opacity))
