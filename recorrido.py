@@ -195,7 +195,7 @@ def pestanas():
 def buscar():
     tab("Inicio", 0)
     to_top()
-    if tap_text("Buscar en Aetheris", exact=False) or tap_text("Buscar", exact=False):
+    if tap_text("Buscar", exact=False) or (tap(W / 2, H * 0.155) or True):
         shot("buscar", 2.5)
         adb("input text vainilla")
         time.sleep(1)
