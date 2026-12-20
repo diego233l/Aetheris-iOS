@@ -142,6 +142,9 @@ struct HeroView: View {
         }
         .padding(.top, 14)
         .task {
+            #if DEBUG
+            if ProcessInfo.processInfo.environment["AE_SCREEN"] != nil { return } // capturas: carrusel quieto
+            #endif
             while !Task.isCancelled && slides.count > 1 {
                 try? await Task.sleep(nanoseconds: 5_500_000_000)
                 withAnimation(.easeInOut(duration: 0.5)) { page = (page + 1) % slides.count }
